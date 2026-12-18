@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EINRO — Flip Through Dimensions</title>
+<meta name="description" content="EINRO is an arcade pinball game with no final table. One ball. Endless worlds. Infinite loops.">
+<meta name="theme-color" content="#070713">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="nav"><a class="logo" href="#top">EINRO</a><nav><a href="#play">Play</a><a href="#about">What is EINRO</a><a href="#worlds">Worlds</a><a href="#controls">Controls</a></nav></header>
+<main id="top">
+<section class="hero">
+ <div class="portal3d" aria-hidden="true"><i class="r r1"></i><i class="r r2"></i><i class="r r3"></i>
+  <svg class="core" viewBox="-50 -50 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27e8ff"/><stop offset="1" stop-color="#ff3fb4"/></linearGradient></defs><path d="M0-46 9-9 46 0 9 9 0 46-9 9-46 0-9-9Z" fill="url(#g)"/><circle r="7" fill="#fff"/></svg></div>
+ <p class="eyebrow">ARCADE PINBALL · PLAYS INSTANTLY IN YOUR BROWSER</p>
+ <h1>EINRO</h1><p class="tagline">FLIP THROUGH DIMENSIONS.</p>
+ <p class="lead">One ball. Endless worlds. Infinite loops.<br>Wake the portal, cross into the unknown, and see how far a single ball can go.</p>
+ <div><button class="btn" id="heroPlay">PLAY NOW</button><a class="btn alt" href="#about">DISCOVER EINRO</a></div>
+</section>
+<div class="marquee" aria-hidden="true"><div><span>FLIP ✦ CROSS ✦ REPEAT ✦ FLIP ✦ CROSS ✦ REPEAT ✦ FLIP ✦ CROSS ✦ REPEAT ✦</span><span>FLIP ✦ CROSS ✦ REPEAT ✦ FLIP ✦ CROSS ✦ REPEAT ✦ FLIP ✦ CROSS ✦ REPEAT ✦</span></div></div>
+
+<section id="play" class="wrap" aria-label="Game">
+<div id="stage">
+ <aside class="side l">
+  <div class="logo sm">EINRO</div>
+  <div class="stat"><span>SCORE</span><b data-k="score">0</b></div>
+  <div class="stat"><span>BEST</span><b data-k="best">0</b></div>
+  <div class="stat"><span>BALLS</span><b data-k="lives">3</b></div>
+  <div class="stat"><span>MULTIPLIER</span><b data-k="mult">x1</b></div>
+  <div class="stat"><span>POWER-UPS</span><b class="pwr" data-k="pw">—</b></div>
+ </aside>
+ <div class="tw">
+  <div class="hudm mono"><div>SCORE<b data-k="score">0</b></div><div>BEST<b data-k="best">0</b></div><div>PORTALS<b data-k="cross">0</b></div><div>BALLS<b data-k="lives">3</b></div><div>MULT<b data-k="mult">x1</b></div></div>
+  <canvas id="cv" aria-label="EINRO pinball table"></canvas>
+ </div>
+ <aside class="side r">
+  <div class="stat"><span>PORTALS CROSSED</span><b data-k="cross">0</b></div>
+  <div class="stat"><span>SOUNDTRACK LIVE</span><canvas id="eq" width="240" height="56"></canvas></div>
+  <p class="hint mono">Hit every target to open the portal. Then guide the ball into the star.</p>
+  <p class="hint mono">← / A · → / D flippers<br>SPACE launch · ESC pause</p>
+ </aside>
+ <div id="touch"><button id="tL">LEFT</button><button id="tR">RIGHT</button><button id="tLa">LAUNCH</button></div>
+ <button id="fsBtn" aria-label="Toggle full screen">⛶ FULL SCREEN</button><button id="pauseBtn" class="hidden">PAUSE</button>
+ <div id="menu" class="ov menu"><div class="logo xl">EINRO</div><p class="tagline">FLIP THROUGH DIMENSIONS.</p><p class="mono">BEST <b data-k="best">0</b></p><button class="btn" id="playBtn">PLAY</button><button class="btn alt" id="howBtn">HOW TO PLAY</button><div class="row"><button class="btn alt sm mbtn">MUSIC: ON</button><button class="btn alt sm sbtn">SOUND FX: ON</button></div></div>
+ <div id="how" class="ov hidden"><h2>HOW TO PLAY</h2><p>Hold the flippers to bat the ball. Press Launch to fire it up the right lane.</p><p>Hit every glowing target to wake the portal, then guide the ball into the star to cross into the next world.</p><p>Each cleared set of targets grants a random power-up: Star Shield, Slow Motion, Score Boost or Multiball.</p><p>The journey never ends. Worlds come back faster every time, until you lose your last ball.</p><button class="btn" id="howClose">GOT IT</button></div>
+ <div id="pauseOv" class="ov hidden"><h2>PAUSED</h2><button class="btn" id="resBtn">RESUME</button><button class="btn alt" id="rstBtn">RESTART</button><button class="btn alt" id="howBtn2">HOW TO PLAY</button><button class="btn alt" id="exitBtn">EXIT TO MENU</button><div class="row"><button class="btn alt sm mbtn">MUSIC: ON</button><button class="btn alt sm sbtn">SOUND FX: ON</button></div></div>
+ <div id="over" class="ov hidden"><h2>GAME OVER</h2><p class="mono" id="oTxt"></p><button class="btn" id="againBtn">PLAY AGAIN</button><button class="btn alt" id="menuBtn">MAIN MENU</button></div>
+ <div id="rot" class="ov"><h2>ROTATE YOUR DEVICE</h2><p>EINRO is played in portrait mode on phones.</p></div>
+</div>
+</section>
+
+<section id="about" class="wrap">
+ <p class="eyebrow rv">WHAT IS EINRO?</p>
+ <h2 class="big rv">A pinball game with<br><em>no last table.</em></h2>
+ <p class="statement rv">EINRO takes the arcade classic and removes the finish line. Every portal drops your ball into a different world, and the journey keeps going, a little faster every time. You never beat EINRO. You just find out how far one ball can fly.</p>
+ <div class="manifesto rv"><div><b>1</b><span>BALL</span></div><div><b>∞</b><span>LOOPS</span></div><div><b>0</b><span>FINISH LINES</span></div></div>
+ <div class="bento">
+  <article class="bc tilt rv"><i class="ic">✦</i><h3>NO FINAL TABLE</h3><p>Find the portal, cross, repeat. A run ends only when you lose your last ball.</p></article>
+  <article class="bc tilt rv"><i class="ic eqi"><u></u><u></u><u></u><u></u></i><h3>A TABLE THAT HEARS THE MUSIC</h3><p>Bumpers, rails and targets shift color with every beat of the soundtrack, and the backgrounds never sit still.</p></article>
+  <article class="bc tilt rv"><i class="ic">◈</i><h3>EVERY WORLD PLAYS DIFFERENT</h3><p>Candy bumpers, crystal passages, neon machinery, orbiting planets, living forests and molten platforms. Real layouts, not reskins.</p></article>
+  <article class="bc tilt rv"><i class="ic">⚡</i><h3>ONE MORE BALL</h3><p>Combos up to x5, power-ups that rewrite the rules mid-flight, and a personal best that keeps calling you back.</p></article>
+ </div>
+ <div class="chips rv"><span>Plays instantly</span><span>No download</span><span>Desktop &amp; phone</span><span>Full screen</span><span>Keyboard &amp; touch</span></div>
+</section>
+
+<section id="worlds" class="wrap"><p class="eyebrow rv">WHERE THE BALL GOES</p><h2 class="big rv">Worlds that <em>play different.</em></h2>
+ <div class="ringwrap"><div class="ring" id="ring"></div></div>
+</section>
+
+<section id="loop" class="wrap"><h2 class="st rv">THE LOOP</h2>
+ <ol class="steps rv"><li><b>LAUNCH</b>Send the ball into the table.</li><li><b>EXPLORE</b>Hit bumpers, targets and moving machinery.</li><li><b>DISCOVER</b>Light every target to wake the portal.</li><li><b>CROSS</b>Guide the ball into the star.</li><li><b>REPEAT</b>A new world. Faster. Forever.</li></ol>
+</section>
+
+<section id="controls" class="wrap"><h2 class="st rv">CONTROLS</h2>
+ <div class="ctl rv">
+  <div><div class="keys"><kbd class="key p1">←</kbd><kbd class="key p1">A</kbd></div><span>Left flipper</span></div>
+  <div><div class="keys"><kbd class="key p2">→</kbd><kbd class="key p2">D</kbd></div><span>Right flipper</span></div>
+  <div><div class="keys"><kbd class="key wide p3">SPACE</kbd></div><span>Launch</span></div>
+  <div><div class="keys"><kbd class="key p4">ESC</kbd></div><span>Pause</span></div>
+  <div><div class="keys"><span class="tpill">HOLD</span><span class="tpill">TAP</span></div><span>On touch: hold to flip, tap to launch</span></div>
+ </div>
+</section>
+</main>
+<footer><div class="logo sm">EINRO</div><p>Flip through dimensions. © EINRO · Soundtrack and license details in the README.</p></footer>
+<script src="js/game.js"></script><script src="js/site.js"></script>
+</body></html>

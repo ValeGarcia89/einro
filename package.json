@@ -1,0 +1,10 @@
+{
+  "name": "einro",
+  "version": "0.3.0",
+  "private": true,
+  "description": "EINRO — a retro-futuristic arcade pinball game with endlessly looping worlds.",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "dev": "npx --yes serve ."
+  }
+}
